@@ -45,7 +45,7 @@ import fr.ekinci.corbawrapper.CORBAServer;
 import HelloApp.HelloHelper;
 import HelloApp.HelloImpl;
 
-public class CorbaServerTest {
+public class CorbaServerDemo {
     public static void main(String args[]) throws Exception {
         CORBAServer server = new CORBAServer(args);
         server.addService("Hello", new HelloImpl(), HelloHelper.class);
@@ -60,15 +60,20 @@ import fr.ekinci.corbawrapper.CORBAClient;
 import HelloApp.Hello;
 import HelloApp.HelloHelper;
 
-public class CorbaClientTest {
+public class CorbaClientDemo {
     public static void main(String args[]) throws Exception {
         CORBAClient server = new CORBAClient(args);
         Hello hello = server.<Hello, HelloHelper>lookup("Hello", HelloHelper.class);   
-        System.out.println("Obtained a handle on server object: " + hello);
         System.out.println(hello.sayHello());
     }
 } 
 ```
+
+First launch your ORDB (server-side command), then server application with _**>java CorbaServerDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
+
+Then your client : _**>java CorbaClientDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
+
+Note that your client host is generally not the same as your sever, it's just for the example ;)
 
 To learn more about CORBA : 
 * OMG : http://www.omg.org/ 
