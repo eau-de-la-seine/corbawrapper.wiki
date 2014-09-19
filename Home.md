@@ -11,7 +11,8 @@ CORBA is an architecture designed by OMG to facilitate the communication of syst
 In spite of those disadvantages, CORBA use interoperable components, and its IIOP protocol is stream based. I cannot configure firewalls for CORBA, but I can create a wrapper in order to use CORBA easily.
 
 Corba Server 
-` import fr.ekinci.corbawrapper.CORBAServer;
+```
+import fr.ekinci.corbawrapper.CORBAServer;
 import HelloApp.HelloHelper;
 import HelloApp.HelloImpl;
 
@@ -21,10 +22,12 @@ public class CorbaServerTest {
         server.addService("Hello", new HelloImpl(), HelloHelper.class);
         server.run();
     }
-} `
+} 
+```
 
 Corba Client
-` import fr.ekinci.corbawrapper.CORBAClient;
+``` 
+import fr.ekinci.corbawrapper.CORBAClient;
 import HelloApp.Hello;
 import HelloApp.HelloHelper;
 
@@ -35,7 +38,8 @@ public class CorbaClientTest {
         System.out.println("Obtained a handle on server object: " + hello);
         System.out.println(hello.sayHello());
     }
-} `
+} 
+```
 
 To learn more about CORBA : 
 * OMG : http://www.omg.org/ 
