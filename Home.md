@@ -1,0 +1,43 @@
+# Welcome to the corbawrapper wiki!
+
+_CORBA wrapper for easier life_
+
+corbawrapper is a **Java project**.
+
+CORBA is an architecture designed by OMG to facilitate the communication of systems that are deployed on diverse platforms, but there is 2 repulsives facts to choose this technology :
+* The chosen port can be blocked by firewalls, so people prefer to use webservices like REST which use HTTP protocol.
+* The syntax is hard to understand.
+
+In spite of those disadvantages, CORBA use interoperable components, and its IIOP protocol is stream based. I cannot configure firewalls for CORBA, but I can create a wrapper in order to use CORBA easily.
+
+Corba Server 
+`import fr.ekinci.corbawrapper.CORBAServer;
+import HelloApp.HelloHelper;
+import HelloApp.HelloImpl;
+
+public class CorbaServerTest {
+    public static void main(String args[]) throws Exception {
+        CORBAServer server = new CORBAServer(args);
+        server.addService("Hello", new HelloImpl(), HelloHelper.class);
+        server.run();
+    }
+}`
+
+Corba Client
+`import fr.ekinci.corbawrapper.CORBAClient;
+import HelloApp.Hello;
+import HelloApp.HelloHelper;
+
+
+public class CorbaClientTest {
+    public static void main(String args[]) throws Exception {
+        CORBAClient server = new CORBAClient(args);
+        Hello hello = server.<Hello, HelloHelper>lookup("Hello", HelloHelper.class);   
+        System.out.println("Obtained a handle on server object: " + hello);
+        System.out.println(hello.sayHello());
+    }
+}`
+
+To learn more about CORBA : 
+* OMG : http://www.omg.org/ 
+* Wikipédia : http://en.wikipedia.org/wiki/Common_Object_Request_Broker_Architecture
