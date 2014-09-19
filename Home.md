@@ -2,6 +2,8 @@
 
 _CORBA wrapper for easier life_
 
+## Introduction
+
 corbawrapper is a **Java project**.
 
 CORBA is an architecture designed by OMG to facilitate the communication of systems that are deployed on diverse platforms, but there is 2 repulsives facts to choose this technology :
@@ -9,6 +11,10 @@ CORBA is an architecture designed by OMG to facilitate the communication of syst
 * The syntax is hard to understand.
 
 In spite of those disadvantages, CORBA use interoperable components, and its IIOP protocol is stream based. I cannot configure firewalls for CORBA, but I can create a wrapper in order to use CORBA easily.
+
+## How to use **corbawrapper**
+
+### 1. IDL
 
 Generate your IDL with : _**>idlj -fall Hello.idl**_
 ```
@@ -22,6 +28,8 @@ module HelloApp {
 Thanks to your IDL and the _**ildj**_ command line you will generate several java files : _Hello.java_, _HelloHelper.java_, _HelloHolder.java_, _HelloOperations.java_, _HelloPOA.java_, _\_HelloStub.java_.
 
 Please see Sun/Oracle documentation for more information about generated files.
+
+### 2. Implementation Class
 
 Now create your Hello implementation class 
 ```
@@ -39,7 +47,7 @@ public class HelloImpl extends HelloPOA{
 }
 ```
 
-Corba Server 
+### 3. Create Corba Server 
 ```
 import fr.ekinci.corbawrapper.CORBAServer;
 import HelloApp.HelloHelper;
@@ -54,7 +62,7 @@ public class CorbaServerDemo {
 } 
 ```
 
-Corba Client
+### 4. Create Corba Client
 ``` 
 import fr.ekinci.corbawrapper.CORBAClient;
 import HelloApp.Hello;
@@ -68,6 +76,8 @@ public class CorbaClientDemo {
     }
 } 
 ```
+
+### 5. Launch Server & Client
 
 First launch your ORDB (server-side command), then server application with : 
 _**>java CorbaServerDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
