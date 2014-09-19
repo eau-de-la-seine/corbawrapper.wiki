@@ -10,6 +10,17 @@ CORBA is an architecture designed by OMG to facilitate the communication of syst
 
 In spite of those disadvantages, CORBA use interoperable components, and its IIOP protocol is stream based. I cannot configure firewalls for CORBA, but I can create a wrapper in order to use CORBA easily.
 
+Generate your IDL with : _**>idlj -fall Hello.idl**_
+```
+module HelloApp {
+  interface Hello {
+      string sayHello();
+      oneway void shutdown();
+  };
+};
+```
+
+
 Corba Server 
 ```
 import fr.ekinci.corbawrapper.CORBAServer;
