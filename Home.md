@@ -19,7 +19,7 @@ module HelloApp {
   };
 };
 ```
-Thanks to your IDL and the _**ildj**_ command line you will generate several java files ; _Hello.java_, _HelloHelper.java_, _HelloHolder.java_, _HelloOperations.java_, _HelloPOA.java_, _\_HelloStub.java_.
+Thanks to your IDL and the _**ildj**_ command line you will generate several java files : _Hello.java_, _HelloHelper.java_, _HelloHolder.java_, _HelloOperations.java_, _HelloPOA.java_, _\_HelloStub.java_.
 
 Please see Sun/Oracle documentation for more information about generated files.
 
@@ -69,7 +69,8 @@ public class CorbaClientDemo {
 } 
 ```
 
-First launch your ORDB (server-side command), then server application with _**>java CorbaServerDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
+First launch your ORDB (server-side command), then server application with : 
+_**>java CorbaServerDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
 
 Then your client : _**>java CorbaClientDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
 
