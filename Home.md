@@ -1,6 +1,6 @@
 # Welcome to the corbawrapper wiki!
 
-_CORBA wrapper for easier life_
+_CORBA wrapper for easier development_
 
 ## Introduction
 
