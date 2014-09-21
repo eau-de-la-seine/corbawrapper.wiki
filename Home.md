@@ -25,7 +25,7 @@ module HelloApp {
   };
 };
 ```
-Thanks to your IDL and the _**ildj**_ command line you will generate several java files : _Hello.java_, _HelloHelper.java_, _HelloHolder.java_, _HelloOperations.java_, _HelloPOA.java_, _\_HelloStub.java_.
+Thanks to your IDL contract file and the _**ildj**_ command line you will generate several java files : _Hello.java_, _HelloHelper.java_, _HelloHolder.java_, _HelloOperations.java_, _HelloPOA.java_, _\_HelloStub.java_.
 
 Please see Sun/Oracle documentation for more information about generated files.
 
