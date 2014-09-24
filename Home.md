@@ -70,8 +70,8 @@ import HelloApp.HelloHelper;
 
 public class CorbaClientDemo {
     public static void main(String args[]) throws Exception {
-        CORBAClient server = new CORBAClient(args);
-        Hello hello = server.<Hello, HelloHelper>lookup("Hello", HelloHelper.class);   
+        CORBAClient client = new CORBAClient(args);
+        Hello hello = client.<Hello, HelloHelper>lookup("Hello", HelloHelper.class);   
         System.out.println(hello.sayHello());
     }
 } 
