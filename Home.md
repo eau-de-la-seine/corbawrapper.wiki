@@ -80,8 +80,8 @@ public class CorbaClientDemo {
 ### 5. Launch ORBD first, then server-side program, and finally client-side program
 
 First launch your ORDB (server-side command): 
-For Linux : orbd -ORBInitialPort 1050 -ORBInitialHost localhost&
-For Windows : start orbd -ORBInitialPort 1050 -ORBInitialHost localhost
+* For Linux : orbd -ORBInitialPort 1050 -ORBInitialHost localhost&
+* For Windows : start orbd -ORBInitialPort 1050 -ORBInitialHost localhost
 
 Note about ORBD:
 * If you are under Linux, you may encounter a problem when you are using RMI or CORBA protocols on the server side, in order to resolve this problem, change your /etc/hosts file localhost IP (127.0.0.1) with the real one.
