@@ -10,7 +10,7 @@ CORBA is an architecture designed by OMG to facilitate the communication of syst
 * The chosen port can be blocked by firewalls, so people prefer to use webservices like REST which use HTTP protocol.
 * The syntax is hard to understand.
 
-In spite of those disadvantages, CORBA use interoperable components, and its IIOP protocol is stream based. I cannot configure firewalls for CORBA, but I can create a wrapper in order to use CORBA easily.
+In spite of those disadvantages, CORBA use interoperable components, and its IIOP protocol is stream based. I cannot configure your firewalls for CORBA, but I can create a wrapper in order to use CORBA easily.
 
 ## How to use **corbawrapper**
 
@@ -55,7 +55,7 @@ import HelloApp.HelloImpl;
 
 public class CorbaServerDemo {
     public static void main(String args[]) throws Exception {
-        CORBAServer server = new CORBAServer(args);
+        CORBAServer server = new CORBAServer("127.0.0.1", 1050);
         server.addService("Hello", new HelloImpl(), HelloHelper.class);
         server.run();
     }
@@ -70,21 +70,23 @@ import HelloApp.HelloHelper;
 
 public class CorbaClientDemo {
     public static void main(String args[]) throws Exception {
-        CORBAClient client = new CORBAClient(args);
+        CORBAClient client = new CORBAClient("127.0.0.1", 1050);
         Hello hello = client.<Hello, HelloHelper>lookup("Hello", HelloHelper.class);   
         System.out.println(hello.sayHello());
     }
 } 
 ```
 
-### 5. Launch Server & Client
+### 5. Launch ORBD first, then server-side program, and finally client-side program
 
-First launch your ORDB (server-side command), then server application with : 
-_**>java CorbaServerDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
+First launch your ORDB (server-side command): 
+For Linux : orbd -ORBInitialPort 1050 -ORBInitialHost localhost&
+For Windows : start orbd -ORBInitialPort 1050 -ORBInitialHost localhost
 
-Then your client : _**>java CorbaClientDemo -ORBInitialPort 1050 -ORBInitialHost localhost**_
+Note about ORBD:
+* If you are under Linux, you may encounter a problem when you are using RMI or CORBA protocols on the server side, in order to resolve this problem, change your /etc/hosts file localhost IP (127.0.0.1) with the real one.
+* If you are under Linux and if your ORBD is already running, for stoping process you may see its PID with "ps aux" command, then kill its PID.
 
-Note that your client host is generally not the same as your sever, it's just for the example ;)
 
 To learn more about CORBA : 
 * OMG : http://www.omg.org/ 
